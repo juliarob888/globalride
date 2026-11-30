@@ -146,6 +146,39 @@ def iniciales(nombre):
 
 
 # ------------------------------------------------------------------ acceso
+AVISO_PRIVACIDAD = """
+**Aviso de privacidad**
+
+GlobalRide es un proyecto académico de Global University, operado por Julia Robledo Esparza y María José Sánchez Aguilera.
+
+Usamos tu correo institucional, tu nombre, tu teléfono y tu matrícula para crear tu cuenta. Usamos tu zona aproximada y tus horarios para conectarte con personas de tu comunidad y calcular compatibilidades con Machine Learning. Tu teléfono solo se comparte con tus matches confirmados.
+
+No vendemos tus datos ni los usamos para publicidad. No guardamos datos de tarjetas ni cuentas bancarias. La cooperación para gasolina se paga directamente entre personas.
+
+Puedes ejercer tus derechos ARCO y revocar tu consentimiento escribiendo a: [correo de privacidad].
+"""
+
+TERMINOS_CONDICIONES = """
+**Términos y condiciones de GlobalRide**
+
+**1. Qué es GlobalRide.** Una herramienta para coordinar trayectos que ya iban a realizar personas de la comunidad de Global University. No es un servicio de transporte.
+
+**2. Quién puede usarla.** Personas mayores de 18 años con correo institucional vigente y perfil con foto.
+
+**3. Cooperación.** Se limita a compartir el gasto de gasolina del trayecto. GlobalRide no fija tarifas, no cobra comisiones y no obtiene ganancias. El pago se hace directamente entre personas.
+
+**4. Conductores.** Manejan conforme a la ley y son responsables de su vehículo. Deben declarar licencia y seguro vigentes.
+
+**5. Seguridad.** Hay botón de reporte, calificaciones y la opción de compartir el viaje con un contacto de confianza. Los reportes se revisan en máximo 24 horas.
+
+**6. Sanciones.** Según la gravedad: advertencia, suspensión temporal o baja definitiva. Incluye no pagar la cooperación acordada.
+
+**7. Responsabilidad.** Los trayectos son acuerdos entre personas usuarias. GlobalRide no garantiza los traslados ni los pagos entre usuarios.
+
+**8. Cambios.** Si estos términos cambian, se pedirá aceptarlos de nuevo.
+
+**9. Ley aplicable.** Leyes de México y tribunales de Aguascalientes.
+"""
 def validar(correo, matricula, telefono, nombre):
     errores = []
     if not re.fullmatch(rf"[a-z0-9._-]+@{re.escape(DOMINIO)}", correo.strip().lower()):
@@ -245,6 +278,15 @@ def form_bienvenida(u, disp):
         st.session_state["_otra_cuenta"] = True
         st.rerun()
 
+@st.dialog("Términos y condiciones", width="large")
+def modal_terminos(u, clave, disp):
+    with st.container(height=340, border=True):
+        st.markdown(TERMINOS_CONDICIONES)
+    if st.button("Aceptar y crear mi cuenta", type="primary", use_container_width=True):
+        if not db.crear_cuenta(u, clave):
+            st.error("Ya existe una cuenta con ese correo.")
+            return
+        abrir_sesion(db.usuario(u["correo"]), disp, u["rol"])
 
 def form_crear(disp):
     with st.form("crear"):
@@ -261,9 +303,12 @@ def form_crear(disp):
         clave2 = c4.text_input("Repite la clave", type="password", autocomplete="new-password")
         rol = st.radio("¿Qué vas a hacer hoy?", ROLES, horizontal=True)
         acepto = st.checkbox("Acepto compartir mi teléfono solo con mis matches confirmados.")
+        acepta_aviso = st.checkbox("He leído el aviso de privacidad y acepto el tratamiento de mis datos.")
         crear = st.form_submit_button("Crear mi cuenta →", use_container_width=True)
     if crear:
         errores, tel = validar(correo, matricula, telefono, nombre)
+        if not acepta_aviso:
+            errores.append("Marca la casilla del aviso de privacidad para continuar.")
         if len(clave) < 6:
             errores.append("La clave debe tener al menos 6 caracteres.")
         elif clave != clave2:
@@ -276,10 +321,10 @@ def form_crear(disp):
             return
         u = {"correo": correo.strip().lower(), "nombre": nombre.strip().title(),
              "matricula": matricula.strip().upper(), "telefono": tel, "rol": rol_de(rol)}
-        if not db.crear_cuenta(u, clave):
+        if db.usuario(u["correo"]):
             st.error("Ya existe una cuenta con ese correo. Entra en la pestaña **🔑 Ya tengo cuenta**.")
             return
-        abrir_sesion(db.usuario(u["correo"]), disp, u["rol"])
+        modal_terminos(u, clave, disp)
 
 
 def form_entrar(disp):
@@ -333,6 +378,8 @@ def pantalla_acceso():
           <div><b>desde $15</b><small>por viaje, según km y gas</small></div>
         </div>
         """, unsafe_allow_html=True)
+        with st.expander("Aviso de privacidad"):
+            st.markdown(AVISO_PRIVACIDAD)
 
     with der:
         if not disp:
