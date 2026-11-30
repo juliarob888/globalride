@@ -27,6 +27,40 @@ st.set_page_config(page_title="GlobalRide", page_icon="🚗", layout="wide",
 DOMINIO = "globaluniversity.edu.mx"
 DIAS = ["lunes", "martes", "miercoles", "jueves", "viernes"]
 
+AVISO_PRIVACIDAD = """
+**Aviso de privacidad**
+
+GlobalRide es un proyecto académico de Global University, operado por Julia Robledo Esparza y María José Sánchez Aguilera.
+
+Para entrar usamos tu correo institucional, tu nombre, tu teléfono y tu matrícula. Usamos tu zona aproximada y tus horarios para conectarte con personas de tu comunidad y calcular compatibilidades con Machine Learning. Tu teléfono solo se comparte con tus matches confirmados.
+
+No vendemos tus datos ni los usamos para publicidad. No guardamos datos de tarjetas ni cuentas bancarias. La cooperación para gasolina se paga directamente entre personas.
+
+Puedes ejercer tus derechos ARCO y revocar tu consentimiento escribiendo a: [correo de privacidad].
+"""
+
+TERMINOS_CONDICIONES = """
+**Términos y condiciones de GlobalRide**
+
+**1. Qué es GlobalRide.** Una herramienta para coordinar trayectos que ya iban a realizar personas de la comunidad de Global University. No es un servicio de transporte.
+
+**2. Quién puede usarla.** Personas mayores de 18 años con correo institucional vigente y perfil con foto.
+
+**3. Cooperación.** Se limita a compartir el gasto de gasolina del trayecto. GlobalRide no fija tarifas, no cobra comisiones y no obtiene ganancias. El pago se hace directamente entre personas.
+
+**4. Conductores.** Manejan conforme a la ley y son responsables de su vehículo. Deben declarar licencia y seguro vigentes.
+
+**5. Seguridad.** Hay botón de reporte, calificaciones y la opción de compartir el viaje con un contacto de confianza. Los reportes se revisan en máximo 24 horas.
+
+**6. Sanciones.** Según la gravedad: advertencia, suspensión temporal o baja definitiva. Incluye no pagar la cooperación acordada.
+
+**7. Responsabilidad.** Los trayectos son acuerdos entre personas usuarias. GlobalRide no garantiza los traslados ni los pagos entre usuarios.
+
+**8. Cambios.** Si estos términos cambian, se pedirá aceptarlos de nuevo.
+
+**9. Ley aplicable.** Leyes de México y tribunales de Aguascalientes.
+"""
+
 # ------------------------------------------------------------------ estilos
 st.html("""<style>
 @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap");
@@ -131,6 +165,13 @@ def validar(correo, matricula, telefono, nombre):
         errores.append("Escribe tu nombre.")
     return errores, tel
 
+@st.dialog("Términos y condiciones", width="large")
+def modal_terminos():
+    with st.container(height=340, border=True):
+        st.markdown(TERMINOS_CONDICIONES)
+    if st.button("Aceptar", type="primary", use_container_width=True):
+        st.session_state["terminos_aceptados"] = True
+        st.rerun()
 
 def pantalla_acceso():
     izq, der = st.columns([1.15, 1], gap="large")
@@ -152,6 +193,8 @@ def pantalla_acceso():
           <div><b>desde $15</b><small>por viaje, según km y gas</small></div>
         </div>
         """, unsafe_allow_html=True)
+        with st.expander("Aviso de privacidad"):
+         st.markdown(AVISO_PRIVACIDAD)
 
     with der:
         with st.form("acceso"):
@@ -164,25 +207,39 @@ def pantalla_acceso():
             telefono = c2.text_input("Teléfono", placeholder="449 123 4567")
             rol = st.radio("¿Qué vas a hacer hoy?", ["🙋 Busco ride", "🚘 Doy ride"], horizontal=True)
             acepto = st.checkbox("Acepto compartir mi teléfono solo con mis matches confirmados.")
+            acepta_aviso = st.checkbox("He leído el aviso de privacidad y acepto el tratamiento de mis datos.")
             entrar = st.form_submit_button("Entrar a GlobalRide →", use_container_width=True)
 
         if entrar:
+            # Candado 1: la casilla del aviso
+            if not acepta_aviso:
+                st.error("Para entrar, marca la casilla del aviso de privacidad.")
+                st.stop()
+
+            # Candado 2: datos válidos
             errores, tel = validar(correo, matricula, telefono, nombre)
-            if not acepto:
-                errores.append("Debes aceptar el uso de tu teléfono para coordinar viajes.")
             if errores:
                 for e in errores:
                     st.error(e)
-            else:
-                st.session_state.usuario = {
-                    "correo": correo.strip().lower(), "nombre": nombre.strip().title(),
-                    "matricula": matricula.strip().upper(), "telefono": tel,
-                    "rol": "pasajero" if "Busco" in rol else "conductor",
-                }
+                st.stop()
+
+            # Todo bien: guardar datos y pedir términos
+            st.session_state["datos_pendientes"] = {
+                "correo": correo, "nombre": nombre, "matricula": matricula,
+                "telefono": tel,
+                "rol": "conductor" if "Doy" in rol else "pasajero",
+            }
+            st.session_state["terminos_aceptados"] = False
+            modal_terminos()
+
+    # Botón Continuar: aparece solo después de aceptar los términos
+        if st.session_state.get("terminos_aceptados") and st.session_state.get("datos_pendientes"):
+            if st.button("Continuar", type="primary", use_container_width=True):
+                datos = st.session_state.pop("datos_pendientes")
+                st.session_state.pop("terminos_aceptados", None)
+                st.session_state.usuario = datos
                 st.session_state.viajes = []
                 st.rerun()
-
-
 # ------------------------------------------------------------------ mapa
 def mapa_base(alto_zoom=12):
     m = folium.Map(location=ags.CENTRO_AGS, zoom_start=alto_zoom, tiles=None, control_scale=True)
