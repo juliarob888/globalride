@@ -129,6 +129,7 @@ def simular_crudos(props: dict, ruta: str):
 
 
 def limpiar_texto(df):
+    """Quita espacios y unifica mayúsculas/minúsculas en las columnas de texto."""
     for col in ["zona_origen", "zona_destino", "dia_semana"]:
         df[col] = df[col].str.strip().str.lower()
     df["zona_origen"] = df["zona_origen"].str.title()
@@ -137,11 +138,13 @@ def limpiar_texto(df):
 
 
 def hora_a_decimal(texto):
+    """Convierte una hora "07:30" a número decimal (7.5)."""
     h, m = texto.split(":")
     return round(int(h) + int(m) / 60, 2)
 
 
 def main():
+    """Ejecuta todo el proceso: encuesta, simulación, limpieza y guardado."""
     props = leer_encuesta(RUTA_ENCUESTA)
     simular_crudos(props, RUTA_CRUDOS)
 

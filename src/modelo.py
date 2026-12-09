@@ -23,8 +23,8 @@ NUMERICAS = ["distancia_km", "desviacion_ruta_min", "hora_salida", "diferencia_h
              "viajes_previos_pasajero"]
 
 # ccp_alpha del árbol podado: se elige con elegir_ccp_alpha() usando SOLO entrenamiento.
-# Valor obtenido en el avance 3; si cambian los datos, se vuelve a calcular en el cuaderno.
-CCP_ALPHA = 0.00883
+# Valor calculado con los datos basados en la encuesta real (dic 2026); el cuaderno lo verifica.
+CCP_ALPHA = 0.00748
 
 
 def preprocesamiento():
@@ -41,14 +41,17 @@ def armar(clf):
 
 
 def construir_regresion_logistica():
+    """Regresión logística: modelo lineal e interpretable (el seleccionado)."""
     return armar(LogisticRegression(max_iter=1000))
 
 
 def construir_naive_bayes():
+    """Naive Bayes gaussiano: rápido y funciona con pocos datos."""
     return armar(GaussianNB())
 
 
 def construir_arbol():
+    """Árbol de decisión limitado a profundidad 5 para no sobreajustar."""
     return armar(DecisionTreeClassifier(max_depth=5, random_state=SEMILLA))
 
 
@@ -59,10 +62,12 @@ def construir_arbol_podado(ccp_alpha: float = None):
 
 
 def construir_bosque(n_estimadores: int = 300):
+    """Bosque aleatorio de n_estimadores árboles; capta relaciones no lineales."""
     return armar(RandomForestClassifier(n_estimators=n_estimadores, random_state=SEMILLA))
 
 
 def construir_perceptron():
+    """Perceptrón multicapa con una capa oculta de 64 neuronas."""
     return armar(MLPClassifier(hidden_layer_sizes=(64,), max_iter=500, random_state=SEMILLA))
 
 
@@ -90,7 +95,7 @@ MODELOS = {
     "perceptron_multicapa": construir_perceptron,
 }
 
-# Modelo elegido en el avance 3 (mayor F1 en validación cruzada)
+# Modelo elegido por mayor F1 en validación cruzada (avance 3 y datos con encuesta real)
 MODELO_SELECCIONADO = "regresion_logistica"
 
 
