@@ -1,6 +1,6 @@
 # GlobalRide: predicción de matches de carpool universitario
 
-**Autora:** Julia Robledo Esparza · **Equipo:** Julia Robledo Esparza y María José Sánchez Aguilera
+**Autora:** Julia Robledo Esparza · **Equipo:** Julia Robledo Esparza y María José Sánchez Aguilera  
 Programación y Machine Learning, Global University · Profesor: Omar Velázquez · Diciembre 2026
 
 GlobalRide es una app de carpool para que alumnos de Global University (Aguascalientes) compartan el trayecto al campus con una cooperación para gasolina.
@@ -15,7 +15,7 @@ Se compararon 6 clasificadores con 1,000 viajes simulados a partir de 32 respues
 
 La meta del proyecto era F1 ≥ 0.80 y no se alcanzó con los datos de la encuesta real. Las causas, limitaciones y riesgos están en la documentación.
 
-📄 **Documentación técnica:** [docs/documentacion_tecnica.md](docs/documentacion_tecnica.md)
+📄 **Documentación técnica:** [docs/documentacion_tecnica.md](docs/documentacion_tecnica.md)  
 📓 **Cuaderno en Colab:** [abrir y usar "Entorno de ejecución → Ejecutar todo"](https://colab.research.google.com/github/juliarob888/globalride/blob/master/notebooks/proyecto_final.ipynb)
 
 ## Estructura

@@ -1,7 +1,7 @@
 # GlobalRide: predicción de matches de carpool universitario
 
-**Autora:** Julia Robledo Esparza · **Equipo:** Julia Robledo Esparza y María José Sánchez Aguilera
-**Materia:** Programación y Machine Learning, Global University · **Profesor:** Omar Velázquez
+**Autora:** Julia Robledo Esparza · **Equipo:** Julia Robledo Esparza y María José Sánchez Aguilera  
+**Materia:** Programación y Machine Learning, Global University · **Profesor:** Omar Velázquez  
 **Fecha:** 9 de diciembre de 2026 · **Repositorio:** https://github.com/juliarob888/globalride
 
 ---
