@@ -98,3 +98,11 @@ Por defecto se usa SQLite (`globalride.db`, ignorado por git). En Streamlit Clou
 DATABASE_URL = "postgresql://usuario:contraseña@host:5432/postgres"   # p. ej. Supabase
 ADMIN_EMAILS = ["tu.correo@globaluniversity.edu.mx"]                   # quién ve el panel 🛠️
 ```
+
+Datos y regla de etiquetado
+
+Los datos son simulados (preparar_datos.py, semilla 42, 1,000 solicitudes de viaje). No provienen de usuarios reales. Variables: zona de origen y destino, distancia, desviación de ruta, hora de salida, diferencia horaria, día de la semana, asientos disponibles, cooperación, calificación del conductor y viajes previos del pasajero.
+
+La etiqueta match_exitoso se genera así: se calcula un puntaje con desviación, diferencia horaria, calificación, viajes previos, cooperación frente a distancia, asientos y origen en el Centro; después, la probabilidad es la función logística de ese puntaje, y el match ocurre con esa probabilidad.
+
+Consecuencia: el modelo aprende esta misma regla. Las métricas miden qué tan bien la reproduce, no el comportamiento real de los estudiantes.
