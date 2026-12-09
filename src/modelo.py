@@ -23,8 +23,8 @@ NUMERICAS = ["distancia_km", "desviacion_ruta_min", "hora_salida", "diferencia_h
              "viajes_previos_pasajero"]
 
 # ccp_alpha del árbol podado: se elige con elegir_ccp_alpha() usando SOLO entrenamiento.
-# Valor obtenido en el avance 3; si cambian los datos, se vuelve a calcular en el cuaderno.
-CCP_ALPHA = 0.00883
+# Valor calculado con los datos basados en la encuesta real (dic 2026); el cuaderno lo verifica.
+CCP_ALPHA = 0.00748
 
 
 def preprocesamiento():
@@ -90,7 +90,7 @@ MODELOS = {
     "perceptron_multicapa": construir_perceptron,
 }
 
-# Modelo elegido en el avance 3 (mayor F1 en validación cruzada)
+# Modelo elegido por mayor F1 en validación cruzada (avance 3 y datos con encuesta real)
 MODELO_SELECCIONADO = "regresion_logistica"
 
 

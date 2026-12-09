@@ -1,0 +1,33 @@
+medio_transporte,zona,dias_clase,hora_salida,gasto_semanal,tiene_auto,aporte_gasolina,lugares_libres,comodidad_1a5,preocupaciones
+"Auto propio, con alguien más",Norte,Lunes a Viernes,2:00 a 3:00 pm,Menos de $100,"Sí, a veces",Mas de $30,3,4,Mi seguridad
+Te llevan familiares o amigos,Norte,Lunes a Viernes,2:00 a 3:00 pm,Más de $500,No tengo auto,Mas de $30,No aplica,3,No conocer a la persona
+"Auto propio, solo tú",Norte,Lunes a Viernes,2:00 a 3:00 pm,$300 a $500,"Sí, a veces",Mas de $30,4 o mas,4,"Pagar por gasolina, No conocer a la persona"
+"Uber, DiDi o taxi",Sur,Lunes a Viernes,4:00 a 5:00 pm,Más de $500,No tengo auto,Mas de $30,No aplica,4,"Mi seguridad, Horarios, No conocer a la persona"
+"Auto propio, solo tú",Norte,Lunes a Viernes,7:00 a 8:00 am,Más de $500,"Sí, con frecuencia",$20 a $30,4 o mas,2,"Mi seguridad, Horarios"
+"Auto propio, solo tú",Norte,Lunes a Viernes,7:00 a 8:00 am,$300 a $500,Tengo auto pero no estoy dispuesto a llevar personas,$20 a $30,3,5,"Mi seguridad, No conocer a la persona"
+Camión o transporte público,Norte,Lunes a Viernes,Antes de 7:00 am,$100 a $300,No tengo auto,$20 a $30,No aplica,4,"Horarios, Pagar por gasolina"
+"Uber, DiDi o taxi",Centro,Solo algunos dias,4:00 a 5:00 pm,$300 a $500,No tengo auto,$20 a $30,No aplica,4,"Horarios, No conocer a la persona"
+"Auto propio, con alguien más",Norte,Lunes a Viernes,2:00 a 3:00 pm,$100 a $300,"Sí, a veces",$10 a $20,1,4,"Horarios, Otros: Que cancelen de último momento"
+Te llevan familiares o amigos,Poniente,Lunes a Viernes,7:00 a 8:00 am,Menos de $100,No tengo auto,$10 a $20,No aplica,3,"Mi seguridad, No conocer a la persona"
+"Auto propio, solo tú",Otra,Lunes a Viernes,8:00 a 9:00 am,Más de $500,"Sí, con frecuencia",$20 a $30,4 o mas,2,Horarios
+Camión o transporte público,Sur,Lunes a Viernes,4:00 a 5:00 pm,$100 a $300,No tengo auto,$20 a $30,No aplica,3,"Mi seguridad, Pagar por gasolina"
+A pie o bici,Norte,Lunes a Viernes,8:00 a 9:00 am,Menos de $100,No tengo auto,No aportaria,No aplica,1,No conocer a la persona
+"Auto propio, con alguien más",Norte,Lunes a Viernes,7:00 a 8:00 am,$300 a $500,"Sí, a veces",$10 a $20,2,3,Horarios
+"Uber, DiDi o taxi",Oriente,Lunes a Viernes,8:00 a 9:00 am,Más de $500,No tengo auto,$20 a $30,No aplica,5,"Mi seguridad, Horarios"
+Camión o transporte público,Norte,Lunes a Viernes,Antes de 7:00 am,Menos de $100,No tengo auto,Menos de $10,No aplica,3,"Horarios, Pagar por gasolina"
+Te llevan familiares o amigos,Sur,Lunes a Viernes,2:00 a 3:00 pm,$100 a $300,No tengo auto,$10 a $20,No aplica,2,"Mi seguridad, No conocer a la persona"
+"Auto propio, solo tú",Centro,Sabados,8:00 a 9:00 am,$100 a $300,"Sí, con frecuencia",$20 a $30,1,3,Horarios
+Camión o transporte público,Poniente,Solo algunos dias,6:00 a 7:00 pm,$100 a $300,No tengo auto,$10 a $20,No aplica,4,"Mi seguridad, Horarios, No conocer a la persona"
+"Auto propio, solo tú",Norte,Lunes a Viernes,4:00 a 5:00 pm,$300 a $500,"Sí, a veces",$10 a $20,3,2,"Mi seguridad, No conocer a la persona"
+Otro,Sur,Lunes a Viernes,6:00 a 7:00 pm,$100 a $300,No tengo auto,$10 a $20,No aplica,3,"Horarios, Otros: Que el punto de encuentro me quede lejos"
+"Auto propio, con alguien más",Otra,Lunes a Viernes,7:00 a 8:00 am,$300 a $500,"Sí, con frecuencia",$20 a $30,2,5,Horarios
+"Uber, DiDi o taxi",Oriente,Lunes a Viernes,4:00 a 5:00 pm,Más de $500,No tengo auto,Mas de $30,No aplica,3,"Mi seguridad, No conocer a la persona"
+Te llevan familiares o amigos,Centro,Lunes a Viernes,8:00 a 9:00 am,Menos de $100,No tengo auto,Menos de $10,No aplica,2,"Mi seguridad, Pagar por gasolina, No conocer a la persona"
+"Auto propio, solo tú",Poniente,Sabados,8:00 a 9:00 am,$100 a $300,Tengo auto pero no estoy dispuesto a llevar personas,No aportaria,1,3,"Mi seguridad, No conocer a la persona"
+Camión o transporte público,Norte,Lunes a Viernes,7:00 a 8:00 am,$100 a $300,No tengo auto,$10 a $20,No aplica,4,"Horarios, Pagar por gasolina"
+A pie o bici,Norte,Solo algunos dias,2:00 a 3:00 pm,Menos de $100,No tengo auto,Menos de $10,No aplica,2,Pagar por gasolina
+"Auto propio, solo tú",Norte,Lunes a Viernes,2:00 a 3:00 pm,$300 a $500,Tengo auto pero no estoy dispuesto a llevar personas,No aportaria,3,2,"Mi seguridad, No conocer a la persona"
+Te llevan familiares o amigos,Oriente,Lunes a Viernes,4:00 a 5:00 pm,$100 a $300,No tengo auto,$10 a $20,No aplica,5,Horarios
+"Uber, DiDi o taxi",Norte,Lunes a Viernes,2:00 a 3:00 pm,$300 a $500,No tengo auto,$20 a $30,No aplica,3,"Mi seguridad, Otros: Que cancelen de último momento"
+"Auto propio, con alguien más",Oriente,Solo algunos dias,6:00 a 7:00 pm,$100 a $300,"Sí, con frecuencia",$10 a $20,2,4,"Horarios, No conocer a la persona"
+"Uber, DiDi o taxi",Otra,Lunes a Viernes,8:00 a 9:00 am,$300 a $500,No tengo auto,$20 a $30,No aplica,3,"Mi seguridad, Horarios, Otros: Que el punto de encuentro me quede lejos"
